@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "devices": {
+      "$deviceId": {
+        ".read": "auth != null",
+        "latest": {
+          ".write": "auth != null && auth.token.deviceId === $deviceId",
+          ".validate": "newData.hasChildren(['distanceCm','timestamp']) && newData.child('distanceCm').isNumber() && newData.child('distanceCm').val() >= 0 && newData.child('distanceCm').val() <= 600 && newData.child('timestamp').isNumber()"
+        },
+        "history": {
+          "$entryId": {
+            ".write": "auth != null && auth.token.deviceId === $deviceId",
+            ".validate": "newData.hasChildren(['distanceCm','timestamp']) && newData.child('distanceCm').isNumber() && newData.child('distanceCm').val() >= 0 && newData.child('distanceCm').val() <= 600 && newData.child('timestamp').isNumber()"
+          }
+        }
+      }
+    }
+  }
+}
