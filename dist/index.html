@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Cane Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+    />
+  <script type="module" crossorigin src="/assets/index-DCBua_8Y.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D0MyFcSC.css">
+</head>
+<body>
+<main class="app-shell">
+    <header class="app-header card">
+        <div>
+            <p class="eyebrow">IoT Monitoring</p>
+            <h1>Smart Cane Live Dashboard</h1>
+            <p class="subtext">Real-time obstacle distance and warning status.</p>
+        </div>
+        <div class="selector-group">
+            <label for="device-select">Device</label>
+            <select id="device-select" aria-label="Select device">
+                <option value="cane-001" selected>cane-001</option>
+                <option value="cane-002">cane-002</option>
+                <option value="cane-003">cane-003</option>
+            </select>
+        </div>
+    </header>
+
+    <section class="status-grid">
+        <article class="card metric-card">
+            <p class="metric-label">Status</p>
+            <p id="status-text" class="metric-value status-safe">SAFE</p>
+            <p class="helper">Threshold: <strong>50 cm</strong></p>
+        </article>
+
+        <article class="card metric-card">
+            <p class="metric-label">Distance</p>
+            <p class="metric-value"><span id="distance-value">--</span> cm</p>
+            <p class="helper">Updated in real-time from ESP32.</p>
+        </article>
+
+        <article class="card metric-card">
+            <p class="metric-label">Last update</p>
+            <p id="last-update" class="metric-value time-value">--</p>
+            <p id="connection-state" class="helper">Waiting for device data…</p>
+        </article>
+    </section>
+
+    <section class="card chart-card">
+        <div class="chart-head">
+            <h2>Recent Measurements</h2>
+            <p>Latest 30 readings from <code>/devices/{deviceId}/history</code></p>
+        </div>
+        <canvas id="history-chart" width="900" height="280" aria-label="Distance history chart"></canvas>
+        <ul id="history-list" class="history-list"></ul>
+    </section>
+</main>
+
+</body>
+</html>
